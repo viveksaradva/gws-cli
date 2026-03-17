@@ -29,6 +29,23 @@ gws forms <resource> <method> [flags]
   - `responses` — Operations on the 'responses' resource
   - `watches` — Operations on the 'watches' resource
 
+## Crucial Syntax Rules
+
+- Use `--params` for URL query parameters.
+- Use `--json` for the Request Body (e.g., creating forms, batch updates).
+
+## Common Examples
+
+**Create a new form:**
+```bash
+gws forms forms create --json '{"info": {"title": "Feedback Form"}}'
+```
+
+**Get form details:**
+```bash
+gws forms forms get --formId "FORM_ID"
+```
+
 ## Discovering Commands
 
 Before calling any API method, inspect it:

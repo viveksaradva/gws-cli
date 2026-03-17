@@ -27,6 +27,23 @@ gws slides <resource> <method> [flags]
   - `get` — Gets the latest version of the specified presentation.
   - `pages` — Operations on the 'pages' resource
 
+## Crucial Syntax Rules
+
+- Use `--params` for URL query parameters.
+- Use `--json` for the Request Body (e.g., creating presentations, batch updates). Example: `--json '{"title": "New Presentation"}'`
+
+## Common Examples
+
+**Create a new presentation:**
+```bash
+gws slides presentations create --json '{"title": "My Presentation"}'
+```
+
+**Get a presentation's details:**
+```bash
+gws slides presentations get --presentationId "PRESENTATION_ID"
+```
+
 ## Discovering Commands
 
 Before calling any API method, inspect it:

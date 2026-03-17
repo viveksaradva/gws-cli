@@ -51,6 +51,23 @@ gws people <resource> <method> [flags]
   - `updateContactPhoto` — Update a contact's photo. Mutate requests for the same user should be sent sequentially to avoid increased latency and failures.
   - `connections` — Operations on the 'connections' resource
 
+## Crucial Syntax Rules
+
+- Use `--params` for URL query parameters (e.g., personFields). Example: `--params '{"personFields": "names,emailAddresses"}'`
+- Use `--json` for the Request Body (e.g., creating contacts).
+
+## Common Examples
+
+**Get your own profile:**
+```bash
+gws people people get --resourceName "people/me" --params '{"personFields": "names,emailAddresses"}'
+```
+
+**Search your contacts:**
+```bash
+gws people people searchContacts --params '{"query": "John", "readMask": "names,emailAddresses"}'
+```
+
 ## Discovering Commands
 
 Before calling any API method, inspect it:

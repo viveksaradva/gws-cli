@@ -32,6 +32,23 @@ gws keep <resource> <method> [flags]
   - `list` — Lists notes. Every list call returns a page of results with `page_size` as the upper bound of returned items. A `page_size` of zero allows the server to choose the upper bound. The ListNotesResponse contains at most `page_size` entries. If there are more things left to list, it provides a `next_page_token` value. (Page tokens are opaque values.) To get the next page of results, copy the result's `next_page_token` into the next request's `page_token`.
   - `permissions` — Operations on the 'permissions' resource
 
+## Crucial Syntax Rules
+
+- Use `--params` for URL query parameters (e.g., pageSize).
+- Use `--json` for the Request Body (e.g., creating notes).
+
+## Common Examples
+
+**List notes:**
+```bash
+gws keep notes list
+```
+
+**Create a new note:**
+```bash
+gws keep notes create --json '{"title": "Shopping List", "body": {"text": {"text": "Milk, eggs, bread"}}}'
+```
+
 ## Discovering Commands
 
 Before calling any API method, inspect it:

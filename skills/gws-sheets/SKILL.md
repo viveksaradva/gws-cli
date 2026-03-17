@@ -37,6 +37,23 @@ gws sheets <resource> <method> [flags]
   - `sheets` — Operations on the 'sheets' resource
   - `values` — Operations on the 'values' resource
 
+## Crucial Syntax Rules
+
+- Use `--params` for URL query parameters (e.g., ranges, filters). Example: `--params '{"ranges": ["Sheet1!A1:D5"]}'`
+- Use `--json` for the Request Body (e.g., batch updates, appending). Example: `--json '{"properties": {"title": "New Sheet"}}'`
+
+## Common Examples
+
+**Create a new spreadsheet:**
+```bash
+gws sheets spreadsheets create --json '{"properties": {"title": "My Spreadsheet"}}'
+```
+
+**Get a spreadsheet's details:**
+```bash
+gws sheets spreadsheets get --spreadsheetId "SPREADSHEET_ID"
+```
+
 ## Discovering Commands
 
 Before calling any API method, inspect it:

@@ -92,6 +92,23 @@ Deprecated behavior: If a non-default event is imported, its type will be change
   - `list` — Returns all user settings for the authenticated user.
   - `watch` — Watch for changes to Settings resources.
 
+## Crucial Syntax Rules
+
+- Use `--params` for URL query parameters (e.g., searching, filtering). Example: `--params '{"timeMin": "2024-01-01T00:00:00Z"}'`
+- Use `--json` for the Request Body (e.g., creating events). Example: `--json '{"summary": "Team Meeting"}'`
+
+## Common Examples
+
+**List upcoming events:**
+```bash
+gws calendar events list --calendarId "primary" --params '{"timeMin": "2024-01-01T00:00:00Z", "maxResults": 10, "singleEvents": true, "orderBy": "startTime"}'
+```
+
+**Get a specific event:**
+```bash
+gws calendar events get --calendarId "primary" --eventId "EVENT_ID"
+```
+
 ## Discovering Commands
 
 Before calling any API method, inspect it:

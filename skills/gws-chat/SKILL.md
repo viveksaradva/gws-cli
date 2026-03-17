@@ -57,6 +57,23 @@ gws chat <resource> <method> [flags]
 
   - `spaces` — Operations on the 'spaces' resource
 
+## Crucial Syntax Rules
+
+- Use `--params` for URL query parameters.
+- Use `--json` for the Request Body (e.g., creating spaces or messages).
+
+## Common Examples
+
+**List spaces you are a member of:**
+```bash
+gws chat spaces list
+```
+
+**Create a new space:**
+```bash
+gws chat spaces create --json '{"displayName": "Project Team", "spaceType": "SPACE"}'
+```
+
 ## Discovering Commands
 
 Before calling any API method, inspect it:

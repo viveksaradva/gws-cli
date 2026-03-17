@@ -40,6 +40,23 @@ gws tasks <resource> <method> [flags]
   - `patch` — Updates the specified task. This method supports patch semantics.
   - `update` — Updates the specified task.
 
+## Crucial Syntax Rules
+
+- Use `--params` for URL query parameters (e.g., maxResults).
+- Use `--json` for the Request Body (e.g., creating tasks). Example: `--json '{"title": "Buy groceries"}'`
+
+## Common Examples
+
+**List task lists:**
+```bash
+gws tasks tasklists list
+```
+
+**Create a new task:**
+```bash
+gws tasks tasks insert --tasklist "@default" --json '{"title": "Review PRs", "notes": "Check open PRs on GitHub"}'
+```
+
 ## Discovering Commands
 
 Before calling any API method, inspect it:

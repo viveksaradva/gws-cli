@@ -121,6 +121,28 @@ gws drive <resource> <method> [flags]
   - `list` — Deprecated: Use `drives.list` instead.
   - `update` — Deprecated: Use `drives.update` instead.
 
+## Crucial Syntax Rules
+
+- Use `--params` for URL query parameters (e.g., searching, filtering). Example: `--params '{"q": "name contains '\''Project'\''", "fields": "files(id, name)"}'`
+- Use `--json` for the Request Body (e.g., creating folders, updating permissions). Example: `--json '{"name": "New Folder", "mimeType": "application/vnd.google-apps.folder"}'`
+
+## Common Examples
+
+**Search for a file by name:**
+```bash
+gws drive files list --params '{"q": "name contains '\''Document Name'\''", "fields": "files(id, name, mimeType)"}'
+```
+
+**Create a new folder:**
+```bash
+gws drive files create --json '{"name": "My Folder", "mimeType": "application/vnd.google-apps.folder"}'
+```
+
+**Share a file:**
+```bash
+gws drive permissions create --params '{"fileId": "FILE_ID"}' --json '{"role": "writer", "type": "user", "emailAddress": "user@example.com"}'
+```
+
 ## Discovering Commands
 
 Before calling any API method, inspect it:

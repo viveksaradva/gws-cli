@@ -43,6 +43,23 @@ gws gmail <resource> <method> [flags]
   - `settings` — Operations on the 'settings' resource
   - `threads` — Operations on the 'threads' resource
 
+## Crucial Syntax Rules
+
+- Use `--params` for URL query parameters (e.g., searching, filtering). Example: `--params '{"q": "is:unread"}'`
+- Use `--json` for the Request Body (e.g., creating resources, updating fields).
+
+## Common Examples
+
+**List unread messages:**
+```bash
+gws gmail messages list --params '{"q": "is:unread", "maxResults": 10}'
+```
+
+**Get a specific message:**
+```bash
+gws gmail messages get --id "MESSAGE_ID"
+```
+
 ## Discovering Commands
 
 Before calling any API method, inspect it:

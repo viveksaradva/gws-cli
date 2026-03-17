@@ -1,6 +1,5 @@
 ---
 name: gws-docs
-version: 1.0.0
 description: "Read and write Google Docs."
 metadata:
   openclaw:
@@ -31,6 +30,23 @@ gws docs <resource> <method> [flags]
   - `batchUpdate` — Applies one or more updates to the document. Each request is validated before being applied. If any request is not valid, then the entire request will fail and nothing will be applied. Some requests have replies to give you some information about how they are applied. Other requests do not need to return information; these each return an empty reply. The order of replies matches that of the requests.
   - `create` — Creates a blank document using the title given in the request. Other fields in the request, including any provided content, are ignored. Returns the created document.
   - `get` — Gets the latest version of the specified document.
+
+## Crucial Syntax Rules
+
+- Use `--params` for URL query parameters (e.g., searching, filtering).
+- Use `--json` for the Request Body (e.g., creating resources, updating fields). Example: `--json '{"title": "New Doc"}'`
+
+## Common Examples
+
+**Create a new document with a title:**
+```bash
+gws docs documents create --json '{"title": "Your Document Title"}'
+```
+
+**Get a document's details:**
+```bash
+gws docs documents get --documentId "DOC_ID"
+```
 
 ## Discovering Commands
 

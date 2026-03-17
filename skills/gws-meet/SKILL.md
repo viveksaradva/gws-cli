@@ -35,6 +35,23 @@ gws meet <resource> <method> [flags]
   - `get` — Gets details about a meeting space. For an example, see [Get a meeting space](https://developers.google.com/workspace/meet/api/guides/meeting-spaces#get-meeting-space).
   - `patch` — Updates details about a meeting space. For an example, see [Update a meeting space](https://developers.google.com/workspace/meet/api/guides/meeting-spaces#update-meeting-space).
 
+## Crucial Syntax Rules
+
+- Use `--params` for URL query parameters.
+- Use `--json` for the Request Body (e.g., creating a space).
+
+## Common Examples
+
+**Create a new Meet space (meeting link):**
+```bash
+gws meet spaces create --json '{}'
+```
+
+**Get meeting space details:**
+```bash
+gws meet spaces get --name "spaces/SPACE_ID"
+```
+
 ## Discovering Commands
 
 Before calling any API method, inspect it:
